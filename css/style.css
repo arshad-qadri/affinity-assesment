@@ -1,0 +1,477 @@
+/* ===== RESET ===== */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  display: flex;
+  justify-content: center;
+  align-items: stretch;
+  background: #000;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+/* ===== MAIN CONTAINER (MOBILE PORTRAIT) ===== */
+
+#container {
+  position: relative;
+  width: 420px;
+  max-width: 420px;
+  height: 100vh;
+  overflow-x: hidden;
+  overflow-y: auto;
+  background: #000;
+}
+#container {
+  -ms-overflow-style: none; /* Hide scrollbar in IE/Edge */
+  scrollbar-width: none;    /* Hide scrollbar in Firefox */
+}
+
+#container::-webkit-scrollbar {
+  display: none;           /* Hide scrollbar in Chrome/Safari */
+}
+/* ===== STICKY TOP BAR ===== */
+
+.top-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  height: 52px;
+  width: 420px;
+  padding: 0 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+  margin: 0 auto;
+}
+
+.top-logo {
+  width: 76px;
+  height: auto;
+  pointer-events: auto;
+}
+
+.close-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  cursor: pointer;
+  pointer-events: auto;
+  position: relative;
+  background-color: transparent;
+}
+
+.close-btn span {
+  position: absolute;
+  width: 14px;
+  height: 2px;
+  background: #fff;
+}
+
+.close-btn span:first-child {
+  transform: rotate(45deg);
+}
+
+.close-btn span:last-child {
+  transform: rotate(-45deg);
+}
+
+/* ===== SCREENS (VERTICAL SLIDE) ===== */
+
+.screen {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  transition: top 5s ease-in-out;
+  display: none;
+  pointer-events: none;
+}
+
+
+.screen.active {
+  display: block;
+}
+
+.bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ===== GENERIC OVERLAY HELPERS ===== */
+
+.overlay {
+  position: absolute;
+  inset-inline: 0;
+  display: flex;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.overlay-top {
+  top: 72px; /* below header */
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.overlay-middle {
+  top: 0;
+  bottom: 0;
+  justify-content: center;
+  align-items: center;
+}
+
+.overlay-bottom {
+  /* bottom: 24px; */
+  bottom: 54px;
+  justify-content: center;
+  align-items: flex-end;
+}
+
+/* ===== FIRST SCREEN (SOFA + SWIPE) ===== */
+
+.copy {
+  display: block;
+  height: auto;
+}
+
+.copy-1 {
+  width: 260px;
+  max-width: 88%;
+  margin-top: 20px;
+}
+
+/* bottom arrow + text */
+
+.screen1-bottom {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.swipe-icon {
+  width: 32px;
+  height: auto;
+  animation: arrow-bounce 1s infinite;
+}
+
+.swipe-text {
+  width: 270px;
+  max-width: 90%;
+  height: auto;
+}
+.tap-to-continue{
+    height: 40px;
+    border-radius: 20px;
+    border: 2px solid black;
+    background-color: transparent;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    cursor: pointer;
+    z-index: 10;
+    pointer-events: auto;  
+}
+#arrowBtn{
+    display: none;
+    pointer-events: auto;
+}
+@keyframes arrow-bounce {
+  0% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  50% {
+    transform: translateY(8px);
+    opacity: 0.5;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+
+/* SECOND SCREEN */
+
+.copy-2 {
+  width: 280px;
+  max-width: 90%;
+}
+
+/* fan + slider stacked together in middle */
+.fan-section {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* make fan bigger */
+.fan-wrap {
+  position: relative;
+  width: 280px;
+  max-width: 82%;
+  aspect-ratio: 1 / 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.fan-img {
+  position: relative;
+  width: 80%;   /* bigger fan */
+  height: auto;
+  transform-origin: 50% 50%;
+  margin-top: 60px;
+}
+
+.fan-mask {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+  margin: auto;
+  transform-origin: 50% 50%;
+  transition: transform 0.8s ease-out, opacity 0.8s ease-out;
+}
+
+/* tap + slider under fan */
+.tap-hit-area {
+  background: transparent;
+  border: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  pointer-events: auto;
+  position: absolute;
+  bottom: 50px;
+}
+
+.tap-text {
+  width: 240px;
+  max-width: 85%;
+  height: auto;
+}
+
+/* bigger track + bigger toggles */
+.slider-wrap {
+  position: relative;
+  width: 220px;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.slider-track {
+  width: 60%;
+  height: auto;
+  display: block;
+}
+
+.slider-toggle {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 78px;       /* larger fan icon on track */
+  height: auto;
+  pointer-events: none;
+  transition: left 0.4s ease, opacity 0.4s ease;
+}
+
+.toggle-off {
+  left: 50px;
+  opacity: 1;
+}
+
+.toggle-on {
+  left: 50px;
+  opacity: 0;
+}
+
+.slider-wrap.on .toggle-off {
+  opacity: 0;
+}
+.toggle-off, .toggle-on {
+    width: 100px;
+}
+.slider-wrap.on .toggle-on {
+  opacity: 1;
+  left: calc(100% - 88px); /* move to right end */
+}
+
+
+.slider-wrap.on .toggle-off {
+  opacity: 0;
+}
+
+.slider-wrap.on .toggle-on {
+  opacity: 1;
+  left: calc(100% - 95px);
+}
+
+
+/* mask disappears */
+.fan-mask.mask-open {
+  opacity: 0;
+  transform: scale(0);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+/* Screen 2 should not animate when activated */
+#screen2 {
+  transition: none;
+}
+
+.fan-img.fan-on {
+  animation: fan-speedup 1.2s linear forwards, fan-spin-fast 0.15s linear infinite 1.2s;
+}
+
+@keyframes fan-speedup {
+  0% { transform: rotate(0deg); }
+  20% { transform: rotate(20deg); }   
+  40% { transform: rotate(80deg); }  
+  60% { transform: rotate(200deg); }  
+  80% { transform: rotate(380deg); }  
+  100% { transform: rotate(600deg); } 
+}
+
+@keyframes fan-spin-fast {
+  to { transform: rotate(360deg); }
+}
+
+
+@keyframes fan-zoom {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.05);
+  }
+}
+
+/* THIRD SCREEN */
+
+.copy-4top {
+  width: 300px;
+  max-width: 92%;
+  height: auto;
+}
+
+.bottom-content {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.copy-3 {
+  width: 280px;
+  max-width: 92%;
+  height: auto;
+}
+
+/* row of multiple fans */
+.fans{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.variants-strip {
+  width: 100%;
+  /* max-width: 360px; */
+  height: auto;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* couple + CTA aligned nicely */
+.bottom-row {
+  width: 100%;
+  max-width: 360px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 10px;
+  margin-top: 4px;
+}
+/* .overlay-bottom.couple-container{
+  justify-content: start;
+} */
+.celebs {
+  width: 240px;
+  height: auto;
+  
+}
+.fans-imgs.bottom-content{
+  gap: 0;
+}
+.explore-container{
+  width: 100%;
+  height: 40px;
+  position: absolute;
+  bottom: 0;
+  background-color: #ed1c24;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.explore-img {
+  width: 150px;
+  height: auto;
+  pointer-events: auto;
+}
+
+/* smaller on small screens */
+@media (max-width: 480px) {
+  .fan-wrap {
+    width: 250px;
+  }
+
+  .slider-wrap {
+    width: 200px;
+    height: 50px;
+  }
+
+  .slider-toggle {
+    width: 70px;
+  }
+
+  .celebs {
+    width: 150px;
+  }
+
+  .explore-img {
+    width: 140px;
+  }
+}
+

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0"
+    />
+    <title>Havells Epic Signia Ad</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main id="container">
+      <!-- Sticky header: logo + close -->
+      <header class="top-bar">
+        <img src="images/logo.png" alt="Logo" class="top-logo" />
+        <button
+          type="button"
+          class="close-btn"
+          id="closeBtn"
+          aria-label="Close"
+        >
+          <span></span>
+          <span></span>
+        </button>
+      </header>
+   <!-- ========== SCREEN 2 : Fan + slider toggle ========== -->
+      <section class="screen" id="screen2">
+        <img src="images/bg2.jpg" class="bg-img" alt="" />
+
+        <!-- Top: INTRODUCING HAVELLS EPIC SIGNIA BLDC+ FAN -->
+        <div class="overlay overlay-top">
+          <img src="images/txt2.png" alt="" class="copy copy-2" />
+        </div>
+
+        <!-- Middle: fan + slider stacked together -->
+        <div class="overlay overlay-middle fan-section">
+          <div class="fan-wrap">
+            <img src="images/mask.png" alt="" class="fan-mask" />
+            <img src="images/fan.png" alt="" class="fan-img" />
+          </div>
+
+          <button type="button" class="tap-hit-area" id="switchBtn">
+            <div class="slider-wrap">
+              <img src="images/sliderTrack.png" alt="" class="slider-track" />
+              <img
+                src="images/toggle1.png"
+                alt=""
+                class="slider-toggle toggle-off"
+              />
+              <img
+                src="images/toggle2.png"
+                alt=""
+                class="slider-toggle toggle-on"
+              />
+            </div>
+            <img src="images/inst2.png" alt="" class="tap-text" />
+          </button>
+        </div>
+      </section>
+      <section class="screen" id="screen3">
+        <img src="images/bg3.jpg" class="bg-img" alt="" />
+
+        <!-- Top: LOOK UP TO HAVELLS EPIC SIGNIA BLDC+ FAN -->
+        <div class="overlay overlay-top">
+          <img src="images/txt4.png" alt="" class="copy copy-4top" />
+        </div>
+
+        <!-- Bottom: LISTENS text + row of fans + couple + CTA -->
+        <div class="overlay overlay-bottom couple-container">
+          <div class="fans-imgs bottom-content">
+            <!-- couple + explore more -->
+            <div class="bottom-row">
+              <img src="images/img1.png" alt="" class="celebs" />
+            </div>
+            <!-- row of multiple fans -->
+            <div class="fans">
+              <img src="images/img2.png" alt="" class="variants-strip" />
+            </div>
+          </div>
+        </div>
+        <div class="explore-container">
+          <img
+            src="images/cta.png"
+            alt="Explore more"
+            class="explore-img"
+          />
+        </div>
+      </section>
+      <!-- ========== SCREEN 1 : Sofa + swipe hint ========== -->
+      <section class="screen active" id="screen1">
+        <img src="images/bg1.jpg" class="bg-img" alt="" />
+
+        <!-- Top text: GIVE YOUR HOME A SMART UPGRADE -->
+        <div class="overlay overlay-top">
+          <img
+            src="images/sctxt1.png"
+            alt=""
+            class="copy copy-1"
+            id="screen1Img"
+          />
+          <!-- <img src="images/txt1.png" alt="" class="copy copy-1" /> -->
+        </div>
+
+        <button
+          class="overlay overlay-bottom tap-to-continue"
+          id="tapToContinue"
+        >
+          Tap to continue
+        </button>
+        <!-- Bottom: arrow (animated) + SWIPE DOWN TO LOOK UP -->
+        <div class="overlay overlay-bottom" id="arrowBtn">
+          <div class="screen1-bottom">
+            <img src="images/inst-icon.png" alt="" class="swipe-icon" />
+            <img src="images/insttxt.png" alt="" class="swipe-text" />
+          </div>
+        </div>
+      </section>
+
+   
+
+      <!-- ========== SCREEN 3 : Final sofa + products ========== -->
+      
+    </main>
+
+    <script src="js/app.js"></script>
+  </body>
+</html>
