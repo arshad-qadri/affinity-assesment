@@ -346,9 +346,14 @@ body {
 }
 /* Screen 2 should not animate when activated */
 #screen2 {
-  transition: none;
+  transition: 3s;
 }
-
+#switchBtn{
+  display: none;
+}
+#textImg{
+  display: none;
+}
 .fan-img.fan-on {
   animation: fan-speedup 1.2s linear forwards, fan-spin-fast 0.15s linear infinite 1.2s;
 }
