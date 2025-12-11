@@ -35,11 +35,11 @@ body {
 }
 #container {
   -ms-overflow-style: none; /* Hide scrollbar in IE/Edge */
-  scrollbar-width: none;    /* Hide scrollbar in Firefox */
+  scrollbar-width: none; /* Hide scrollbar in Firefox */
 }
 
 #container::-webkit-scrollbar {
-  display: none;           /* Hide scrollbar in Chrome/Safari */
+  display: none; /* Hide scrollbar in Chrome/Safari */
 }
 /* ===== STICKY TOP BAR ===== */
 
@@ -105,7 +105,6 @@ body {
   display: none;
   pointer-events: none;
 }
-
 
 .screen.active {
   display: block;
@@ -181,24 +180,24 @@ body {
   max-width: 90%;
   height: auto;
 }
-.tap-to-continue{
-    height: 40px;
-    border-radius: 20px;
-    border: 2px solid black;
-    background-color: transparent;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    font-size: 18px;
-    cursor: pointer;
-    z-index: 10;
-    pointer-events: auto;  
+.tap-to-continue {
+  height: 40px;
+  border-radius: 20px;
+  border: 2px solid black;
+  background-color: transparent;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 18px;
+  cursor: pointer;
+  z-index: 10;
+  pointer-events: auto;
 }
-#arrowBtn{
-    display: none;
-    pointer-events: auto;
+#arrowBtn {
+  display: none;
+  pointer-events: auto;
 }
 @keyframes arrow-bounce {
   0% {
@@ -214,7 +213,6 @@ body {
     opacity: 1;
   }
 }
-
 
 /* SECOND SCREEN */
 
@@ -244,7 +242,7 @@ body {
 
 .fan-img {
   position: relative;
-  width: 80%;   /* bigger fan */
+  width: 80%; /* bigger fan */
   height: auto;
   transform-origin: 50% 50%;
   margin-top: 60px;
@@ -300,7 +298,7 @@ body {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
-  width: 78px;       /* larger fan icon on track */
+  width: 78px; /* larger fan icon on track */
   height: auto;
   pointer-events: none;
   transition: left 0.4s ease, opacity 0.4s ease;
@@ -319,14 +317,14 @@ body {
 .slider-wrap.on .toggle-off {
   opacity: 0;
 }
-.toggle-off, .toggle-on {
-    width: 100px;
+.toggle-off,
+.toggle-on {
+  width: 100px;
 }
 .slider-wrap.on .toggle-on {
   opacity: 1;
   left: calc(100% - 88px); /* move to right end */
 }
-
 
 .slider-wrap.on .toggle-off {
   opacity: 0;
@@ -336,7 +334,6 @@ body {
   opacity: 1;
   left: calc(100% - 95px);
 }
-
 
 /* mask disappears */
 .fan-mask.mask-open {
@@ -348,38 +345,66 @@ body {
 #screen2 {
   transition: 3s;
 }
-#switchBtn{
+#switchBtn {
   display: none;
 }
-#textImg{
+#textImg {
   display: none;
 }
 .fan-img.fan-on {
-  animation: fan-speedup 1.2s linear forwards, fan-spin-fast 0.15s linear infinite 1.2s;
+  animation: fan-speedup 1.2s linear forwards,
+    fan-zoom-once 0.8s ease-out 1.2s forwards,
+    fan-spin-fast 0.15s linear infinite 1.2s;
 }
 
 @keyframes fan-speedup {
-  0% { transform: rotate(0deg); }
-  20% { transform: rotate(20deg); }   
-  40% { transform: rotate(80deg); }  
-  60% { transform: rotate(200deg); }  
-  80% { transform: rotate(380deg); }  
-  100% { transform: rotate(600deg); } 
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  20% {
+    transform: rotate(20deg) scale(1);
+  }
+  40% {
+    transform: rotate(80deg) scale(1);
+  }
+  60% {
+    transform: rotate(200deg) scale(1);
+  }
+  80% {
+    transform: rotate(380deg) scale(1);
+  }
+  100% {
+    transform: rotate(600deg) scale(1);
+  }
 }
 
+@keyframes fan-zoom-once {
+  0% {
+    transform: rotate(600deg) scale(1);
+  }
+  50% {
+    transform: rotate(600deg) scale(1);
+  }
+  100% {
+    transform: rotate(600deg) scale(1.8);
+  }
+}
 @keyframes fan-spin-fast {
-  to { transform: rotate(360deg); }
+  from {
+    transform: rotate(600deg) scale(1.8);
+  }
+  to {
+    transform: rotate(960deg) scale(1.8);
+  } /* +360° every loop */
 }
-
-
-@keyframes fan-zoom {
+/* @keyframes fan-zoom {
   0% {
     transform: scale(1);
   }
   100% {
-    transform: scale(1.05);
+    transform: scale(1.8);
   }
-}
+} */
 
 /* THIRD SCREEN */
 
@@ -405,7 +430,7 @@ body {
 }
 
 /* row of multiple fans */
-.fans{
+.fans {
   width: 100%;
   display: flex;
   justify-content: center;
@@ -435,12 +460,11 @@ body {
 .celebs {
   width: 240px;
   height: auto;
-  
 }
-.fans-imgs.bottom-content{
+.fans-imgs.bottom-content {
   gap: 0;
 }
-.explore-container{
+.explore-container {
   width: 100%;
   height: 40px;
   position: absolute;
@@ -454,6 +478,21 @@ body {
   width: 150px;
   height: auto;
   pointer-events: auto;
+}
+/* Disable text + image selection during drag */
+* {
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  -ms-user-select: none;
+  user-select: none;
+}
+
+img {
+  -webkit-user-drag: none;
+  -moz-user-drag: none;
+  -o-user-drag: none;
+  user-drag: none;
+  pointer-events: none; /* optional: if image ko click nahi karna hota */
 }
 
 /* smaller on small screens */
@@ -479,4 +518,3 @@ body {
     width: 140px;
   }
 }
-
